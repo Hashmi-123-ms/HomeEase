@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Registration | HomeEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0001;
+        }
+
+        h2 {
+            text-align: center;
+            color: #126b80;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #087e8b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        input, textarea {
+            max-width: 100%;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Welcome to HomeEase</h2>
+        <p>Register as a Service Provider</p>
+
+        {% if success %}
+            <p style="color:green">{{ success }}</p>
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="error">{{ form.errors }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Register as Provider</button>
+        </form>
+    </div>
+</body>
+</html>

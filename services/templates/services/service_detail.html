@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ service.name }} | HomeEase</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f8fc;
+        }
+
+        .service-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .service-title {
+            color: #123b5d;
+            font-weight: 700;
+        }
+
+        .service-price {
+            color: #087f8c;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .detail-card {
+            border: none;
+            border-radius: 15px;
+        }
+
+        .review-card {
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .review-star {
+            color: #f5a623;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark" style="background:#123b5d;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            HomeEase
+        </a>
+
+        <a href="{% url 'service_list' %}"
+           class="btn btn-outline-light">
+            Back to Services
+        </a>
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <!-- SERVICE DETAILS -->
+
+    <div class="card detail-card shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}"
+                             class="service-image"
+                             alt="{{ service.name }}">
+                    {% else %}
+                        <div class="service-image bg-secondary
+                                    text-white d-flex
+                                    align-items-center
+                                    justify-content-center">
+                            No Image Available
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <span class="badge bg-info text-dark mb-3">
+                        {{ service.category.name }}
+                    </span>
+
+                    <h2 class="service-title">
+                        {{ service.name }}
+                    </h2>
+
+                    <p class="text-muted mt-3">
+                        {{ service.description }}
+                    </p>
+
+                    <hr>
+
+                    <h4 class="service-price">
+                        ₹{{ service.price }}
+                    </h4>
+
+                    <h5 class="mt-4">Provider Information</h5>
+
+                    <p class="mb-2">
+                        <strong>Name:</strong>
+                        {{ service.provider.user.username }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Experience:</strong>
+                        {{ service.provider.experience }} years
+                    </p>
+
+                    <p class="mb-4">
+                        <strong>Location:</strong>
+                        {{ service.provider.address }}
+                    </p>
+
+                    <a href="{% url 'create_booking' service.id %}"
+                       class="btn btn-primary w-100">
+                        Book This Service
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <div class="mt-5">
+
+        <h3 class="fw-bold mb-4" style="color:#123b5d;">
+            ⭐ Customer Reviews & Ratings
+        </h3>
+
+        {% if reviews %}
+
+            {% for review in reviews %}
+
+                <div class="card review-card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-1">
+                            {{ review.customer.username }}
+                        </h5>
+
+                        <div class="review-star mb-2">
+                            {% for star in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <p class="text-muted mb-2">
+                            {{ review.comment }}
+                        </p>
+
+                        <small class="text-secondary">
+                            {{ review.created_at|date:"d M Y" }}
+                        </small>
+
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="alert alert-info">
+                No reviews yet. Be the first customer to review this service!
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
